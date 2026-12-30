@@ -34,8 +34,40 @@ body{--ink:#1d3425;--cream:#f6f2eb;background:#fcfaf7;color:var(--ink)}.wrap{wid
  .row svg{transition:transform .24s ease}
  .row:is(:hover,:focus-visible) svg{transform:translate(2px,-2px) rotate(45deg)}
 }
+.resourceHead,.controls,.find,.pager{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.resourceHead h2{margin:0}
+.find{border-radius:24px;padding:0 16px;gap:10px;justify-content:flex-start;background:#fffefa;border:1px solid #cdd7cb;width:min(350px,38%);color:#516c55}
+.find:focus-within{box-shadow:0 0 0 3px #dce7d7;border-color:#587159}
+.find input{padding:12px 0;background:none;margin:0;outline:none;border:none;min-width:0;color:var(--ink)}
+#amount,.pager small{color:#536854;font-size:14px}
+.row b{min-width:0;overflow-wrap:anywhere}
+.excerpt{display:block;color:#546359;font-size:15px;line-height:1.55;font-weight:400;letter-spacing:0;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .row{padding-inline:12px;transition:background .22s}
+.row:hover,.row:focus-visible{background:#edf1e8}
+.empty{padding:26px 15px;background:#eff2e9;border-radius:16px}
+.empty button{display:block;margin-top:12px}
+.pager{border-top:1px solid var(--line);padding-top:18px;margin-top:24px;gap:6px}
+.pager button{border-radius:30px;background:#e6ecdf;padding:12px 18px;font-size:15px}
+.pager button:disabled{opacity:.42;cursor:default}
+.contactActions a{white-space:normal;line-height:1.4;text-align:left}
+@media(min-width:821px) and (max-width:1180px){#nav{gap:12px;font-size:13px}.bar{gap:8px}.brand{font-size:20px}.topbtn{padding-inline:15px}}
+@media(max-width:820px){
+.resourceHead,.controls{align-items:flex-start;flex-direction:column}
+.find{width:100%}.controls{gap:0;margin:16px 0 12px}
+#filters{margin:0 0 12px;gap:5px}#filters button{padding:10px 11px}
+#list .row{padding:17px 4px;grid-template-columns:minmax(0,1fr) 24px;gap:5px}
+#list .row small{grid-column:1}#list .row svg{grid-column:2;grid-row:1/3}
+.excerpt{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pager button{padding:12px;font-size:14px}.contactActions a{font-size:15px;padding-inline:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+#filters button,.pager button,.find{transition:background .22s,color .22s,box-shadow .22s,transform .22s}
+#filters button:active,.pager button:active{transform:scale(.96)}
+#detail[open]:not(.paper),#nav.open{animation:appear .28s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
 </style><script>window.offlineDemo=true</script></head><body>
-<header id="top"><div class="wrap bar"><a class="brand" href="#top"><svg viewBox="0 0 48 46" width="44" height="43" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M24 43V31C10 31 4 24 3 12c12 0 21 7 21 19 1-12 9-19 21-19-1 12-9 19-21 19M18 17Q17 10 24 2q7 8 6 15"/></svg>Точка опоры</a><nav id="nav"><a href="#top">Главная</a><a href="#about">Обо мне</a><button data-aud="0">Ученикам</button><button data-aud="1">Родителям</button><a href="#contacts">Контакты</a></nav><button class="btn topbtn" data-meet>Записаться</button><button id="menu" aria-label="Меню" aria-expanded="false"><i data-icon="Menu"></i></button></div></header>
+<header id="top"><div class="wrap bar"><a class="brand" href="#top"><svg viewBox="0 0 48 46" width="44" height="43" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M24 43V31C10 31 4 24 3 12c12 0 21 7 21 19 1-12 9-19 21-19-1 12-9 19-21 19M18 17Q17 10 24 2q7 8 6 15"/></svg>Точка опоры</a><nav id="nav"><a href="#top">Главная</a><a href="#about">Обо мне</a><button data-aud="0">Ученикам</button><button data-aud="1">Родителям</button><a href="#resources">Памятки</a><a href="#contacts">Контакты</a></nav><button class="btn topbtn" data-meet>Записаться</button><button id="menu" aria-label="Меню" aria-expanded="false"><i data-icon="Menu"></i></button></div></header>
 <main id="main"></main>
 <footer><div class="wrap bar"><a href="#top">Точка опоры ↑</a><span id="credit"></span><a href="#resources">Материалы</a></div></footer>
 <dialog id="detail"></dialog><div role="status" id="toast"></div>
@@ -56,7 +88,7 @@ icons.Sprout="<svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0
   "email": "mousoch17@mail.ru",
   "address": "ст. Холмская, ул. Каменеческая, 19",
   "website": "https://sh17-xolmskaya-r03.gosweb.gosuslugi.ru/",
-  "contact": "Позвоните в приёмную школы № 17 или напишите на школьную почту. Можно просто спросить «Когда и где можно встретиться с педагогом-психологом?» Подробности личной ситуации лучше обсудить на самой встрече.",
+  "contact": "Чтобы договориться о встрече, позвоните психологу или обратитесь в приёмную школы. Достаточно спросить «Когда можно подойти на консультацию?» Подробности лучше обсудить при встрече.",
   "groups": [
     {
       "title": "Ученикам",
@@ -75,6 +107,42 @@ icons.Sprout="<svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0
     }
   ],
   "posts": [
+    {
+      "category": "Ученикам",
+      "title": "Как помириться с другом после ссоры",
+      "body": "Ты уже десять раз открыл переписку и закрыл её без ответа. Попробуй сначала написать черновик в заметках. Что именно ты хочешь сказать другу, если убрать все фразы со словами «ты всегда»?\n\n1. Назови один момент. «Я обиделся, когда ты переслал моё сообщение в общий чат. Я думал, что это останется между нами».\n\n2. Если сам сказал что-то обидное, извинись за конкретные слова. «Прости, что я потом высмеял тебя при ребятах». Дай другу время на ответ.\n\n3. Предложи договориться на будущее. «Давай спрашивать друг друга, прежде чем пересылать личные сообщения».\n\nЕсли тебя продолжают унижать или угрожают, не встречайся один на один. Покажи переписку взрослому, которому доверяешь.",
+      "url": ""
+    },
+    {
+      "category": "Родителям",
+      "title": "Ребёнок говорит «Со мной никто не дружит»",
+      "body": "Сразу хочется возразить «А как же ребята, с которыми ты вчера гулял?» Но за словом «никто» может стоять одна очень одинокая перемена.\n\nСпросите, когда сегодня было особенно трудно. Дайте ребёнку закончить рассказ. Уточните, хочет ли он вместе придумать решение или ему сейчас важно, чтобы вы просто послушали.\n\nЕсли ребёнок готов, выберите маленький шаг на завтра. Например, предложить знакомому однокласснику вместе сходить в столовую. Дома можно по очереди сыграть обе роли и попробовать разные ответы.\n\nЕсли ребёнка регулярно исключают из общих дел или высмеивают, обсудите с классным руководителем, что происходит на переменах и кто из взрослых сможет помочь. Договоритесь, когда снова сверитесь.",
+      "url": ""
+    },
+    {
+      "category": "Педагогам",
+      "title": "Как вернуть классу внимание после перемены",
+      "body": "Пока одни дети ищут тетради, другие заканчивают разговор. Повторять задание всё громче утомительно для всех. Попробуйте заранее договориться о коротком ритуале начала урока.\n\n1. До звонка напишите на доске одно простое действие. Например, «Откройте тетрадь и запишите одно слово, которое осталось в памяти с прошлого урока».\n\n2. Используйте один знакомый сигнал и дайте время переключиться. Покажите на запись тем, кто пропустил начало.\n\n3. Предложите свериться в парах и соберите два ответа по желанию. Свяжите их с темой занятия.\n\nЧерез неделю спросите у класса, какой первый шаг помогает включиться в работу. Если отдельному ученику всё ещё трудно, обсудите с ним это наедине.",
+      "url": ""
+    },
+    {
+      "category": "Ученикам",
+      "title": "Как выступить перед классом, если боишься сбиться",
+      "body": "Пока ждёшь своей очереди, даже знакомый текст может вылететь из головы. Подготовь себе три подсказки, по которым легко вернуться к рассказу.\n\nНапример, для доклада по физике запиши «опыт — наблюдение — вывод». Под каждым словом оставь одну фразу. Первое предложение попробуй произнести вслух заранее.\n\nНа репетиции специально остановись на середине. Посмотри в план и продолжи со слов «Главное, что мы заметили…». Так ты заранее попробуешь выйти из заминки.\n\nЕсли в классе стало трудно говорить, попроси паузу. Можно сказать «Секунду, я сверюсь с планом». После ответа отметь один момент, который получился лучше, чем на репетиции.",
+      "url": ""
+    },
+    {
+      "category": "Родителям",
+      "title": "Как договориться о телефоне во время уроков дома",
+      "body": "Начните разговор в спокойное время. Спросите, для каких заданий нужен телефон. Иногда в нём и расписание, и фотография упражнения, и чат с одноклассниками.\n\nВыберите одну проблему. Например, «Вчера мы три раза возвращались к одному примеру после уведомлений. Давай попробуем убрать звук на время одного задания?»\n\nДоговоритесь, где лежит телефон и когда можно проверить сообщения. Если по нему нужно свериться с учебником, оставьте нужную страницу открытой. На это же время отложите собственный телефон, если помогаете ребёнку.\n\nПопробуйте такой порядок несколько вечеров. Вместе обсудите, что стало легче и в какой момент телефон действительно понадобился. Измените одно условие и проверьте снова.",
+      "url": ""
+    },
+    {
+      "category": "Педагогам",
+      "title": "Как распределить роли в групповой работе",
+      "body": "Если ученики каждый раз сами выбирают команды, кто-то может постоянно оставаться без пары. Подготовьте состав групп заранее и объясните, какой общий результат нужен к концу занятия.\n\nДля группы из четырёх человек предложите роли. Один читает условие, второй записывает идеи, третий проверяет решение, четвёртый готовит пример для класса. При следующем задании поменяйте роли.\n\nЧерез несколько минут подойдите к группе и спросите «Какую идею вы сейчас проверяете?». Если отвечает только один человек, дайте всем минуту записать по мысли, затем предложите обменяться записями.\n\nВ конце попросите каждого отметить один полезный вклад другого участника. Избегайте публичного рейтинга. Если кого-то систематически исключают, разберите ситуацию отдельно.",
+      "url": ""
+    },
     {
       "title": "Как начать разговор с психологом",
       "category": "Ученикам",
@@ -147,7 +215,8 @@ icons.Sprout="<svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0
       "body": "Перед встречей выберите одно конкретное наблюдение и определите, о чём хотите договориться. Подготовьте пример ситуации, в которой ребёнку удалось справиться.\n\nНачните с общей цели. «Мне хотелось бы, чтобы Артёму было проще приступать к самостоятельной работе». Затем опишите факт. «На двух последних уроках он начал писать, когда я повторила первый пункт задания лично ему».\n\nСпросите, что замечают дома. «Что помогает ему начать, когда в задании несколько шагов?» Дайте родителю время высказать свою версию. Если мнения расходятся, вернитесь к наблюдениям.\n\nПредложите небольшой эксперимент на неделю. Например, учитель выделяет первый шаг на доске, ученик отмечает его в тетради. Договоритесь, по какому признаку вы поймёте, что это помогло.\n\nВ завершение уточните, кто и когда сообщит о результате. Обсуждайте успехи и трудности ребёнка в личном разговоре с семьёй.",
       "url": ""
     }
-  ]
+  ],
+  "personal": "+7 (918) 993-96-48"
 }</script><script>const $=s=>document.querySelector(s), I=k=>icons[k]||'',esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),web=v=>{try{let u=new URL(v);return u.protocol==='https:'?esc(u.href):''}catch{return ''}}
 const local=location.protocol==='file:'||window.offlineDemo,main=$('#main'),detail=$('#detail')
 let shown=6;let data=structuredClone(seed),rev=0,authenticated=false,server=false,filter='Все'
@@ -170,38 +239,65 @@ function draw(){
  <section class="wrap block" id="help"><div class="heading"><div class="kicker">Направления работы</div><h2>Чем я могу помочь</h2></div><div class="cards">${d.groups.map((g,i)=>`<button class="card c${i}" data-group="${i}"><span class="icon">${I(['GraduationCap','UsersRound','BookOpen'][i])}</span><strong>${esc(g.title)}</strong><span>${esc(g.summary)}</span><i>${I('ArrowRight')}</i></button>`).join('')}</div></section>
  <div class="wrap duo"><section id="about"><div class="shelf"></div><div class="bio"><div class="kicker">Обо мне</div><h2>${esc(d.name)}</h2><div class="sub">${esc(d.role)} · ${esc(d.school)}</div><p class="pre">${esc(d.about.split('\n\n')[0])}</p>${d.about.includes('\n\n')||d.education?`<button id="bioMore" class="textlink">Подробнее обо мне ${I('ArrowRight')}</button>`:''}</div></section>
  <section class="talk">${botanical}<h2>Давайте поговорим</h2><p>Узнайте, как записаться на встречу или связаться со школой.</p><button data-meet>${I('CalendarDays')}Записаться на встречу ${I('ArrowRight')}</button><a href="#contacts">${I('Mail')}Задать вопрос ${I('ArrowRight')}</a></section></div>
- <section class="wrap block" id="resources"><h2>Полезные материалы</h2><div id="filters"></div><div id="list"></div><button id="more" class="textlink" hidden>Показать ещё ${I("ChevronDown")}</button></section>
- <section id="contacts"><div class="wrap split"><div><h2>Контакты школы</h2><p>${esc(d.contact)}</p>${web(d.website)?`<a class="textlink" target="_blank" rel="noopener noreferrer" href="${web(d.website)}">Сайт школы ${I('ArrowUpRight')}</a>`:''}</div><div class="links">
- ${[['Phone','Телефон школы',d.phone,'tel:'+d.phone.replace(/[^+0-9]/g,'')],['Mail','Почта школы',d.email,'mailto:'+encodeURIComponent(d.email).replace('%40','@')],['MapPin','Адрес',d.address],['School','Кабинет',d.office],['Clock','Часы приёма',d.hours]].filter(x=>x[2]).map(([ic,label,v,href])=>`<div>${I(ic)}<div><small>${label}</small>${href?`<a href="${esc(href)}">${esc(v)}</a>`:esc(v)}</div></div>`).join('')}</div></div></section>`
+ <section class="wrap block" id="resources"><div class="resourceHead"><h2>Полезные материалы</h2><label class="find"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" autocomplete="off" aria-label="Поиск по памяткам" placeholder="Поиск по теме или слову"></label></div><div class="controls"><div id="filters"></div><span id="amount" role="status"></span></div><div id="list"></div><button id="more" class="textlink" hidden>Показать ещё ${I("ChevronDown")}</button></section>
+ <section id="contacts"><div class="wrap split"><div><h2>Контакты</h2><p>${esc(d.contact)}</p>${web(d.website)?`<a class="textlink" target="_blank" rel="noopener noreferrer" href="${web(d.website)}">Сайт школы ${I('ArrowUpRight')}</a>`:''}</div><div class="links">
+ ${[['Phone','Личный номер психолога',d.personal,'tel:'+(d.personal||'').replace(/[^+0-9]/g,'')],['Phone','Телефон школы',d.phone,'tel:'+d.phone.replace(/[^+0-9]/g,'')],['Mail','Почта школы',d.email,'mailto:'+encodeURIComponent(d.email).replace('%40','@')],['MapPin','Адрес',d.address],['School','Кабинет',d.office],['Clock','Часы приёма',d.hours]].filter(x=>x[2]).map(([ic,label,v,href])=>`<div>${I(ic)}<div><small>${label}</small>${href?`<a href="${esc(href)}">${esc(v)}</a>`:esc(v)}</div></div>`).join('')}</div></div></section>`
  if($('#bioMore'))$('#bioMore').onclick=()=>show({title:d.name,category:d.role,body:d.about+(d.education?'\n\nОбразование и опыт\n\n'+d.education:'')})
  main.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>show(d.groups[b.dataset.group],true))
  document.querySelectorAll('[data-meet]').forEach(b=>b.onclick=meet)
  document.querySelectorAll('[data-aud]').forEach(b=>{b.textContent=d.groups[b.dataset.aud].title;b.onclick=()=>show(d.groups[b.dataset.aud],true)})
- $('#privacy').onclick=()=>show({category:'Перед встречей',title:'О конфиденциальности',body:'В начале встречи можно уточнить, что останется между вами и психологом, в каких случаях нужно будет обратиться за помощью к другим взрослым и как это произойдёт.\n\nТелефон и почта на сайте принадлежат школе. Для записи достаточно уточнить время и место встречи. Подробности личной ситуации лучше обсудить с психологом лично.'})
+ $('#privacy').onclick=()=>show({category:'Перед встречей',title:'О конфиденциальности',body:'В начале встречи можно уточнить, что останется между вами и психологом, в каких случаях нужно будет обратиться за помощью к другим взрослым и как это произойдёт.\n\nДля записи достаточно уточнить время и место встречи. Подробности личной ситуации лучше обсудить с психологом лично.'})
+ $('#query').oninput=()=>{shown=6;renderPosts(true)}
  renderPosts()
 }
-function renderPosts(){
+const norm=t=>t.toLowerCase().replaceAll('ё','е')
+let results=[]
+function renderPosts(changed=false){
  let cats=['Все',...new Set(data.posts.map(p=>p.category).filter(c=>c&&c!=='Все'))]
  if(!cats.includes(filter))filter='Все'
  $('#filters').innerHTML=cats.length>1?cats.map((c,i)=>`<button data-cat="${i}" aria-pressed="${filter===c}">${esc(c)}</button>`).join(''):''
- $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=cats[b.dataset.cat];shown=6;renderPosts()})
- const matches=data.posts.map((p,i)=>({p,i})).filter(({p})=>filter==='Все'||filter===p.category)
+ $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=cats[b.dataset.cat];shown=6;renderPosts(true);$('#filters [aria-pressed=true]').focus({preventScroll:true})})
+ const words=norm($('#query').value.trim()).split(/\s+/)
+ const matches=data.posts.map((p,i)=>({p,i})).filter(({p})=>(filter==='Все'||filter===p.category)&&words.every(w=>norm(p.title+' '+p.body).includes(w)))
+ results=matches.map(m=>m.i)
+ $('#amount').textContent='Найдено '+matches.length+' из '+data.posts.length
+ $('#more').innerHTML='Показать ещё '+Math.min(6,Math.max(0,matches.length-shown))+I('ChevronDown')
  $('#more').hidden=matches.length<=shown
  $('#more').onclick=()=>{const next=matches[shown]?.i;const start=shown;shown+=6;renderPosts()
  if(motionOK())Array.from($('#list').children).slice(start).forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:360,delay:i*55,easing:'ease-out',fill:'backwards'}))
  document.querySelector('[data-post="'+next+'"]')?.focus({preventScroll:true})}
- $('#list').innerHTML=matches.slice(0,shown).map(({p,i})=>`<button class="row" data-post="${i}"><small>${esc(p.category)}</small><b>${esc(p.title)}</b>${I('ArrowUpRight')}</button>`).join('')||'<p>Новые материалы появятся здесь.</p>'
- $('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>openPost(b))
+ $('#list').innerHTML=matches.slice(0,shown).map(({p,i})=>`<button class="row" data-post="${i}"><small>${esc(p.category)}</small><b>${esc(p.title)}<span class="excerpt">${esc(p.body.split('\n')[0].slice(0,150))}</span></b>${I('ArrowUpRight')}</button>`).join('')||'<div class="empty">По этому запросу ничего не нашлось. <button class="textlink" id="reset">Сбросить поиск и фильтры</button></div>'
+ if($('#reset'))$('#reset').onclick=()=>{$('#query').value='';filter='Все';shown=6;renderPosts(true);$('#query').focus()}
+ if(changed&&motionOK())$('#list').animate([{opacity:.55,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'})
+ $('#list').querySelectorAll('[data-post]').forEach(b=>b.onclick=()=>openPost(b))
 }
 function show(p,group=false){
  detail.innerHTML=closeBtn+`<div class="kicker">${esc(p.category||'Чем я могу помочь')}</div><h2>${esc(p.title)}</h2><div class="reading">${p.body.split('\n\n').map(t=>['Что мы можем обсудить','Как проходит первая встреча','С чего начать','Что будем делать вместе','Что поможет подготовиться','Что обсудим','О чём договоримся','Что полезно заметить заранее','Как строится обсуждение','Как оценить результат','Образование и опыт'].includes(t)?'<h3>'+esc(t)+'</h3>':'<p class="pre">'+esc(t)+'</p>').join('')}</div>${web(p.url)?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${web(p.url)}">Открыть материал ${I('ExternalLink')}</a>`:''}${group?'<a class="btn" href="#contacts">Как записаться '+I('ArrowRight')+'</a>':''}`
- detail.querySelector('.close').onclick=()=>detail.close();if(group)detail.querySelector('a').onclick=()=>detail.close();detail.showModal();detail.scrollTop=0
+ detail.querySelector('.close').onclick=()=>detail.close();if(group)detail.querySelector('a').onclick=()=>detail.close();if(!detail.open)detail.showModal();detail.scrollTop=0
 }
 const motionOK=()=>!!detail.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
 function openPost(row){
  const animate=motionOK()
  detail.classList.toggle('paper',animate)
- show(data.posts[row.dataset.post])
+ let pos=results.indexOf(Number(row.dataset.post))
+ function read(){
+  show(data.posts[results[pos]])
+  if(results.length>1){
+   detail.insertAdjacentHTML('beforeend',`<div class="pager"><button ${pos===0?'disabled':''}>← Назад</button><small>${pos+1} из ${results.length}</small><button ${pos===results.length-1?'disabled':''}>Далее →</button></div>`)
+   detail.querySelectorAll('.pager button').forEach((btn,i)=>btn.onclick=()=>{
+    pos+=i?1:-1
+    read()
+    if(animate)detail.querySelector('.reading').animate([{opacity:.2,transform:'translateX('+(i?18:-18)+'px)'},{opacity:1,transform:'none'}],{duration:240})
+   })
+  }
+  detail.setAttribute('aria-labelledby','articleHeading')
+  detail.querySelector('h2').id='articleHeading'
+  detail.querySelector('.close').focus({preventScroll:true})
+  if(animate)detail.querySelector('.close').onclick=dismiss
+ }
+ detail.addEventListener('close',()=>detail.removeAttribute('aria-labelledby'),{once:true})
+ let closing=false
+ read()
  if(!animate)return
  const from=row.getBoundingClientRect(),to=detail.getBoundingClientRect()
  const y=from.top+from.height/2-to.top-to.height/2
@@ -211,7 +307,6 @@ function openPost(row){
  const open={transform:'translate(0,0) scale(1)',clipPath:'inset(0% 0 round 26px)',opacity:1}
  const opening=detail.animate([folded,open],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})
  detail.querySelector('.reading').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:300,delay:125,fill:'backwards',easing:'ease-out'})
- let closing=false
  function dismiss(){
   if(closing)return
   closing=true
@@ -246,10 +341,10 @@ async function api(path,body){
 
 function meet(){
  const d=data
- detail.innerHTML=closeBtn+`<div class="kicker">Запись на встречу</div><h2>${esc(d.name)}</h2><p>${esc(d.contact)}</p>${d.hours?'<p>'+esc(d.hours)+'</p>':''}${d.office?'<p>Кабинет '+esc(d.office)+'</p>':''}<div class="contactActions">${d.phone?`<a class="btn" href="tel:${d.phone.replace(/[^+0-9]/g,'')}">${I('Phone')} ${esc(d.phone)}</a>`:''}${d.email?`<a href="mailto:${esc(encodeURIComponent(d.email).replace('%40','@'))}?subject=Запись%20на%20встречу" class="textlink">${I('Mail')}Написать в школу</a>`:''}<a class="textlink" href="#contacts">Все контакты ${I('ArrowRight')}</a></div>`
+ detail.innerHTML=closeBtn+`<div class="kicker">Запись на встречу</div><h2>${esc(d.name)}</h2><p>${esc(d.contact)}</p>${d.hours?'<p>'+esc(d.hours)+'</p>':''}${d.office?'<p>Кабинет '+esc(d.office)+'</p>':''}<div class="contactActions">${[['Психолог',d.personal],['Школа',d.phone]].filter(pair=>pair[1]).map(([label,num],i)=>`<a class="${i?'textlink':'btn'}" href="tel:${num.replace(/[^+0-9]/g,'')}">${I('Phone')}<span>${label} · ${esc(num)}</span></a>`).join('')}${d.email?`<a href="mailto:${esc(encodeURIComponent(d.email).replace('%40','@'))}?subject=Запись%20на%20встречу" class="textlink">${I('Mail')}Написать в школу</a>`:''}<a class="textlink" href="#contacts">Все контакты ${I('ArrowRight')}</a></div>`
  detail.querySelector('.close').onclick=()=>detail.close()
  detail.querySelector('a[href="#contacts"]').onclick=()=>detail.close()
- detail.showModal();detail.scrollTop=0
+ if(!detail.open)detail.showModal();detail.scrollTop=0
 }
 async function init(){
  if(!local)try{const r=await api('site');data=r.data||seed;rev=r.rev;authenticated=r.auth;server=true}catch{if(location.pathname==='/admin'){document.body.textContent='Не удалось загрузить данные. Обновите страницу.';throw Error('offline')}}
